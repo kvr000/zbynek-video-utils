@@ -1182,7 +1182,7 @@ class Main(Command):
         elif self.subcommand[0] == 'add-text':
             self.command = AddTextCommand(self)
         else:
-            print("Supported subcommands: convert concat subtitle-embed subtitle-convert language-reorder add-text retag-und\ngot: " + self.subcommand[0], file=sys.stderr)
+            print("Supported subcommands: convert concat subtitle-embed subtitle-extract subtitle-convert language-reorder add-text retag-und\ngot: " + self.subcommand[0], file=sys.stderr)
             return 122
 
         self.subcommand[0] = args[0] + " " + self.subcommand[0]
@@ -1209,10 +1209,14 @@ if __name__ == "__main__":
     logging.basicConfig(
         format='%(asctime)s %(levelname)-8s %(message)s',
         level=logging.INFO,
-        datefmt='%Y-%m-%d %H:%M:%S'
+        datefmt='%Y-%m-%dT%H:%M:%S'
     )
 
-    sys.exit(Main().run(sys.argv))
+    try:
+        sys.exit(Main().run(sys.argv))
+    except Exception as ex:
+        print(ex, file=sys.stderr)
+        sys.exit(123)
 
 
 # vim: set sw=4 et:
